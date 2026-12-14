@@ -4,8 +4,10 @@ import { useEffect, useId, useRef, useState } from "react";
 const PLAN_PATH = "/";
 const LOGO_SRC = "/images/growupblacklogotransparent.png";
 const LINKS = [
-  { id: "whats-inside", label: "What’s included" },
-  { id: "faq", label: "FAQ" },
+  { id: "whats-inside", label: "Who it’s for" },
+  { id: "sample-plan", label: "What to expect" },
+  { id: "seo-audit", label: "Full SEO audit" },
+  { id: "faq", label: "FAQs" },
 ];
 
 function Arrow() {
@@ -150,14 +152,37 @@ export default function Nav() {
 
 const NAV_CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap');
-.growup-nav { position:sticky; top:0; z-index:50; background:#052b2d; color:#fff; border-bottom:1px solid #ffffff12; font-family:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
-.growup-nav * { box-sizing:border-box; }
+.growup-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #041a1c;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-family: "Montserrat", sans-serif !important;
+}
+.growup-nav * {
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif !important;
+}
 .growup-nav a { color:inherit; text-decoration:none; }
 .growup-nav a:focus-visible,.growup-nav button:focus-visible { outline:3px solid #81d4c6; outline-offset:5px; }
 .growup-nav__inner { width:min(1280px,calc(100% - 96px)); min-height:88px; margin-inline:auto; display:flex; align-items:center; justify-content:space-between; gap:24px; }
 .growup-nav__brand { display:inline-flex; align-items:center; flex-shrink:0; }
 .growup-nav__brand img { display:block; width:auto; height:43px; max-width:180px; object-fit:contain; }
-.growup-nav__desktop { display:flex; align-items:center; gap:34px; font-size:12px; font-weight:600; }
+.growup-nav__desktop {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-family: "Montserrat", sans-serif !important;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.growup-nav__desktop > a {
+  white-space: nowrap;
+}
 .growup-nav__desktop>a { transition:color .2s,background .2s; }
 .growup-nav__desktop>a:hover { color:#abdcd3; }
 .growup-nav .growup-nav__cta { display:inline-flex; align-items:center; justify-content:center; gap:17px; min-height:46px; padding:11px 18px; border:1px solid #769c99; border-radius:3px; font-size:12px; font-weight:600; line-height:1.5; color:#fff; }
@@ -166,9 +191,31 @@ const NAV_CSS = `
 .growup-nav__mobile { display:none; }
 .growup-nav [hidden] { display:none!important; }
 /* Keep in-page destinations below the sticky navigation. */
-#whats-inside,#faq,#request-plan { scroll-margin-top:106px; }
-@media(min-width:1600px) { .growup-nav__inner { width:min(1340px,calc(100% - 120px)); } }
-@media(max-width:1100px) { .growup-nav__inner { width:calc(100% - 64px); } .growup-nav__desktop { gap:21px; } }
+#whats-inside,
+#sample-plan,
+#seo-audit,
+#faq,
+#request-plan {
+  scroll-margin-top: 106px;
+}
+
+
+
+@media (max-width: 1100px) {
+  .growup-nav__inner {
+    width: calc(100% - 64px);
+  }
+
+  .growup-nav__desktop {
+    gap: 18px;
+    font-size: 12px;
+  }
+
+  .growup-nav .growup-nav__cta {
+    gap: 10px;
+    padding: 11px 14px;
+  }
+}
 @media(max-width:799px) {
   .growup-nav__inner { width:calc(100% - 40px); min-height:76px; }
   .growup-nav__brand img { height:36px; max-width:155px; }
